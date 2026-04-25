@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deconinck BV – Badkamerrenovatie & Sanitair | Rijkevorsel</title>
+<meta name="description" content="Deconinck BV – Professionele badkamerrenovatie, sanitair, verwarming en ventilatie in Rijkevorsel en omgeving. Van A tot Z ontzorgd. Vraag uw gratis offerte aan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080a0c;
+    --dark: #0d1117;
+    --dark2: #141a22;
+    --dark3: #1a2230;
+    --green: #2ecc71;
+    --green2: #27ae60;
+    --green3: #1a7a42;
+    --green-glow: rgba(46,204,113,0.18);
+    --green-glow2: rgba(46,204,113,0.08);
+    --white: #f0f4f8;
+    --white2: #c8d6e5;
+    --muted: #7a8fa6;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(46,204,113,0.2);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h1,h2,h3,h4 { font-family: var(--font-display); line-height: 1.1; }
+  h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.01em; }
+  h3 { font-size: 1.25rem; font-weight: 600; }
+  p { color: var(--white2); font-weight: 300; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-glow2);
+    border: 1px solid var(--border2);
+    color: var(--green);
+    font-family: var(--font-display);
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .tag::before { content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(0.7)} }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 0.9rem; font-weight: 700;
+    padding: 14px 28px; border-radius: 6px;
+    text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #000;
+    box-shadow: 0 0 30px rgba(46,204,113,0.35);
+  }
+  .btn-primary:hover {
+    background: #3de087;
+    box-shadow: 0 0 50px rgba(46,204,113,0.6);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--white);
+  }
+  .btn-outline:hover {
+    border-color: var(--green);
+    color: var(--green);
+    box-shadow: 0 0 20px var(--green-glow);
+    transform: translateY(-2px);
+  }
+
+  /* ─── STICKY HEADER ─── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  header.scrolled {
+    background: rgba(8,10,12,0.92);
+    backdrop-filter: blur(20px);
+    border-color: var(--border);
+    padding: 14px 5%;
+  }
+  .logo {
+    font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
+    color: var(--white); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--green); }
+  nav { display: flex; align-items: center; gap: 32px; }
+  nav a {
+    color: var(--white2); text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; transition: color 0.2s;
+  }
+  nav a:hover { color: var(--green); }
+  .nav-cta { display: none; }
+  @media(min-width:900px){ .nav-cta { display: inline-flex; } }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+    background: none; border: none;
+  }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all .3s; display: block; }
+  .hamburger.open span:nth-child(1){ transform: rotate(45deg) translate(5px,5px); }
+  .hamburger.open span:nth-child(2){ opacity:0; }
+  .hamburger.open span:nth-child(3){ transform: rotate(-45deg) translate(5px,-5px); }
+
+  .mobile-nav {
+    display: none; position: fixed; top: 70px; left: 0; right: 0;
+    background: rgba(8,10,12,0.97); backdrop-filter: blur(20px);
+    padding: 30px 5%; flex-direction: column; gap: 20px; z-index: 999;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { color: var(--white2); text-decoration: none; font-size: 1.1rem; font-weight: 500; }
+
+  @media(max-width:768px){ .hamburger{display:flex;} nav > a{display:none;} }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 20%, rgba(46,204,113,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 80%, rgba(0,80,200,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 100% 100% at 100% 100%, rgba(20,200,100,0.06) 0%, transparent 50%),
+      linear-gradient(160deg, #080a0c 0%, #0d1117 40%, #0a0f14 100%);
+  }
+
+  /* Animated mesh */
+  .hero-mesh {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(46,204,113,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,204,113,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(46,204,113,0.08); top: -100px; right: -100px; animation-delay: 0s; }
+  .orb2 { width: 300px; height: 300px; background: rgba(0,120,255,0.06); bottom: 100px; left: -50px; animation-delay: 3s; }
+  .orb3 { width: 200px; height: 200px; background: rgba(46,204,113,0.06); top: 40%; right: 20%; animation-delay: 5s; }
+  @keyframes float {
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-30px) scale(1.05)}
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-content h1 { margin-bottom: 24px; }
+  .hero-content h1 span { color: var(--green); }
+  .hero-content p { font-size: 1.15rem; max-width: 560px; margin-bottom: 40px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 60px; }
+
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 40px;
+    padding-top: 40px; border-top: 1px solid var(--border);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--green); }
+  .stat-label { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.05em; margin-top: 4px; }
+
+  .scroll-indicator {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    animation: bounceDown 2s ease-in-out infinite;
+  }
+  .scroll-indicator::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--green), transparent);
+  }
+  @keyframes bounceDown {
+    0%,100%{transform:translateX(-50%) translateY(0)}
+    50%{transform:translateX(-50%) translateY(8px)}
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header { max-width: 600px; margin-bottom: 64px; }
+  .section-header p { margin-top: 16px; font-size: 1.05rem; }
+
+  /* ─── OVER ONS ─── */
+  #over {
+    background: linear-gradient(180deg, var(--black) 0%, var(--dark) 100%);
+    position: relative; overflow: hidden;
+  }
+  #over::before {
+    content: '';
+    position: absolute; left: -200px; top: 50%; transform: translateY(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,204,113,0.07), transparent 70%);
+    pointer-events: none;
+  }
+
+  .over-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  @media(max-width:768px){ .over-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  .over-visual {
+    position: relative;
+  }
+  .over-visual-box {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 48px;
+    position: relative; overflow: hidden;
+  }
+  .over-visual-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+  }
+  .over-icon-big {
+    font-size: 4rem; margin-bottom: 24px; display: block;
+  }
+  .over-feature {
+    display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px;
+  }
+  .over-feature:last-child { margin-bottom: 0; }
+  .over-feature-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    background: var(--green-glow2); border: 1px solid var(--border2);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .over-feature h4 { font-family: var(--font-display); font-size: 0.95rem; margin-bottom: 2px; }
+  .over-feature p { font-size: 0.85rem; color: var(--muted); }
+
+  .floating-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--green); color: #000;
+    border-radius: 12px; padding: 16px 20px;
+    font-family: var(--font-display); font-weight: 800; font-size: 1.8rem;
+    box-shadow: 0 20px 60px rgba(46,204,113,0.4);
+    text-align: center; line-height: 1;
+  }
+  .floating-badge small { display: block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ─── DIENSTEN ─── */
+  #diensten {
+    background: var(--dark);
+  }
+  .diensten-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+  }
+  .dienst-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 36px 32px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative; overflow: hidden;
+  }
+  .dienst-card::before {
+    content: '';
+    position: absolute; inset: 0; border-radius: 16px;
+    background: var(--green-glow2);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .dienst-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .dienst-card:hover { border-color: var(--border2); transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px var(--green-glow); }
+  .dienst-card:hover::before { opacity: 1; }
+  .dienst-card:hover::after { transform: scaleX(1); }
+  .dienst-card:hover .dienst-icon { background: var(--green); color: #000; transform: scale(1.1); }
+
+  .dienst-icon {
+    width: 56px; height: 56px;
+    background: var(--dark3); border: 1px solid var(--border);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 24px;
+    transition: all 0.3s ease; position: relative;
+  }
+  .dienst-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
+  .dienst-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .dienst-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--green); font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; margin-top: 20px;
+    font-family: var(--font-display); letter-spacing: 0.05em; text-transform: uppercase;
+    transition: gap 0.2s;
+  }
+  .dienst-link:hover { gap: 10px; }
+
+  /* ─── VERHUUR ─── */
+  #verhuur {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
+    position: relative;
+  }
+  #verhuur::before {
+    content: 'VERHUUR';
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    font-family: var(--font-display); font-size: 12vw; font-weight: 800;
+    color: rgba(255,255,255,0.015); pointer-events: none; letter-spacing: -0.05em;
+  }
+
+  .verhuur-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+
+  .verhuur-card {
+    background: var(--dark); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  .verhuur-card:hover { border-color: var(--border2); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px var(--green-glow); transform: translateY(-4px); }
+  .verhuur-card-top {
+    background: linear-gradient(135deg, var(--dark3), var(--dark2));
+    padding: 48px 36px 32px;
+    position: relative; overflow: hidden; text-align: center;
+  }
+  .verhuur-card-top::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(46,204,113,0.12), transparent 70%);
+  }
+  .verhuur-icon { font-size: 3.5rem; display: block; position: relative; z-index: 1; margin-bottom: 16px; }
+  .verhuur-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; position: relative; z-index: 1; }
+
+  .verhuur-card-body { padding: 28px 28px 32px; }
+  .spec-list { list-style: none; margin-bottom: 24px; }
+  .spec-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem;
+  }
+  .spec-list li:last-child { border-bottom: none; }
+  .spec-key { color: var(--muted); }
+  .spec-val { font-weight: 600; color: var(--white); }
+  .spec-val.green { color: var(--green); }
+
+  .verhuur-price {
+    display: flex; align-items: baseline; gap: 6px; margin-bottom: 20px;
+  }
+  .price-amount { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--green); }
+  .price-period { font-size: 0.85rem; color: var(--muted); }
+
+  /* ─── WERKWIJZE ─── */
+  #werkwijze { background: var(--black); }
+
+  .steps-track {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0;
+    position: relative;
+  }
+  .steps-track::before {
+    content: '';
+    position: absolute; top: 40px; left: 40px; right: 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), var(--green), var(--green), transparent);
+    opacity: 0.3;
+  }
+  @media(max-width:768px){ .steps-track::before { display: none; } .steps-track { gap: 32px; } }
+
+  .step-item { padding: 0 24px 0 0; position: relative; }
+  .step-num {
+    width: 80px; height: 80px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1.8rem; font-weight: 800;
+    margin-bottom: 28px; position: relative; transition: all 0.3s;
+    background: var(--dark2); border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .step-item:hover .step-num { background: var(--green); color: #000; border-color: var(--green); box-shadow: 0 0 30px rgba(46,204,113,0.5); }
+  .step-item h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .step-item p { font-size: 0.85rem; color: var(--muted); }
+
+  /* ─── SOCIAL PROOF / INSTAGRAM ─── */
+  #social { background: var(--dark); }
+  .instagram-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; border-radius: 12px; overflow: hidden;
+    max-width: 680px;
+  }
+  .insta-placeholder {
+    aspect-ratio: 1; background: var(--dark3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .insta-placeholder:hover { background: var(--dark2); }
+  .insta-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(46,204,113,0.12); opacity: 0; transition: opacity 0.3s;
+  }
+  .insta-placeholder:hover::after { opacity: 1; }
+  .insta-icon { font-size: 2rem; }
+  .insta-placeholder span { font-size: 0.75rem; color: var(--muted); }
+
+  .social-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  @media(max-width:768px){ .social-layout { grid-template-columns: 1fr; gap: 48px; } }
+
+  .social-text .tag { display: inline-flex; }
+  .social-handle {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 24px;
+    background: var(--dark2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 20px; text-decoration: none;
+    transition: all 0.3s; color: var(--white);
+  }
+  .social-handle:hover { border-color: var(--border2); box-shadow: 0 0 20px var(--green-glow); }
+  .insta-logo { font-size: 1.5rem; }
+  .social-handle-text { font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+  .social-handle-sub { font-size: 0.75rem; color: var(--muted); }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: linear-gradient(180deg, var(--dark) 0%, var(--black) 100%); }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+  .review-card {
+    background: var(--dark2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px;
+    transition: all 0.3s;
+  }
+  .review-card:hover { border-color: var(--border2); box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+  .review-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+  .star { color: var(--green); font-size: 1.1rem; }
+  .review-text { font-size: 0.95rem; color: var(--white2); margin-bottom: 24px; font-style: italic; line-height: 1.7; }
+  .review-author { display: flex; align-items: center; gap: 14px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--dark3); border: 2px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--green);
+  }
+  .review-name { font-weight: 600; font-size: 0.9rem; }
+  .review-location { font-size: 0.78rem; color: var(--muted); }
+  .review-source { font-size: 0.72rem; color: var(--green); font-weight: 600; letter-spacing: 0.05em; margin-top: 2px; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--black); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+  @media(max-width:900px){ .contact-grid { grid-template-columns: 1fr; } }
+
+  .contact-info-item {
+    display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px;
+    padding-bottom: 28px; border-bottom: 1px solid var(--border);
+  }
+  .contact-info-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .contact-icon {
+    width: 48px; height: 48px; min-width: 48px;
+    background: var(--green-glow2); border: 1px solid var(--border2);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  }
+  .contact-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-value { font-size: 1rem; font-weight: 600; }
+  .contact-value a { color: var(--white); text-decoration: none; transition: color 0.2s; }
+  .contact-value a:hover { color: var(--green); }
+
+  /* Contact form */
+  .contact-form { background: var(--dark2); border: 1px solid var(--border); border-radius: 20px; padding: 48px; }
+  .contact-form h3 { font-size: 1.5rem; margin-bottom: 32px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px){ .form-row { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: var(--dark); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+    color: var(--white); font-family: var(--font-body); font-size: 0.95rem;
+    outline: none; transition: all 0.3s; resize: none;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--green); box-shadow: 0 0 0 3px var(--green-glow2);
+  }
+  .form-group select option { background: var(--dark); }
+
+  /* ─── MAP ─── */
+  .map-container {
+    border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+    margin-top: 48px; position: relative;
+  }
+  .map-container iframe { display: block; width: 100%; height: 300px; filter: grayscale(60%) contrast(110%) brightness(0.8); }
+  .map-overlay {
+    position: absolute; bottom: 20px; left: 20px;
+    background: rgba(8,10,12,0.92); backdrop-filter: blur(10px);
+    border: 1px solid var(--border2); border-radius: 12px; padding: 16px 20px;
+  }
+  .map-overlay strong { font-family: var(--font-display); color: var(--white); display: block; font-size: 0.95rem; }
+  .map-overlay span { font-size: 0.8rem; color: var(--muted); }
+
+  /* ─── CTA BAND ─── */
+  .cta-band {
+    background: var(--green);
+    padding: 80px 5%;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  }
+  .cta-band h2 { color: #000; font-size: clamp(2rem, 5vw, 3.5rem); position: relative; }
+  .cta-band p { color: rgba(0,0,0,0.7); position: relative; margin: 16px auto 40px; max-width: 500px; font-size: 1.05rem; }
+  .btn-dark {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #000; color: #fff;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+    padding: 16px 32px; border-radius: 8px; text-decoration: none;
+    transition: all 0.3s; position: relative;
+  }
+  .btn-dark:hover { background: #111; transform: translateY(-2px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .cta-band-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    padding: 60px 5% 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto 48px; }
+  @media(max-width:768px){ .footer-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .footer-brand p { color: var(--muted); font-size: 0.88rem; margin-top: 12px; max-width: 280px; }
+  .footer-col h4 { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a { color: var(--white2); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--green); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+  .footer-badge { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+  .footer-badge span { color: var(--green); font-weight: 600; }
+
+  /* ─── WHATSAPP STICKY ─── */
+  .whatsapp-fab {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9998;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366; box-shadow: 0 8px 32px rgba(37,211,102,0.5);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: all 0.3s; font-size: 1.6rem;
+    animation: popIn 0.5s 1s both;
+  }
+  .whatsapp-fab:hover { transform: scale(1.12); box-shadow: 0 12px 40px rgba(37,211,102,0.7); }
+  .whatsapp-fab::before {
+    content: 'Offerte aanvragen';
+    position: absolute; right: 72px; top: 50%; transform: translateY(-50%);
+    background: var(--dark); border: 1px solid var(--border);
+    color: var(--white); padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-family: var(--font-body);
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity 0.3s; backdrop-filter: blur(10px);
+  }
+  .whatsapp-fab:hover::before { opacity: 1; }
+  @keyframes popIn { from{transform:scale(0) rotate(-180deg)} to{transform:scale(1) rotate(0)} }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── UTILITY ─── */
+  .green-text { color: var(--green); }
+  .full-btn { width: 100%; justify-content: center; }
+</style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header id="site-header">
+  <a href="#hero" class="logo">DECO<span>NINCK</span></a>
+  <nav>
+    <a href="#over">Over ons</a>
+    <a href="#diensten">Diensten</a>
+    <a href="#verhuur">Verhuur</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-primary nav-cta" style="padding:10px 20px;font-size:.82rem">Offerte aanvragen</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#over" onclick="closeMobileNav()">Over ons</a>
+  <a href="#diensten" onclick="closeMobileNav()">Diensten</a>
+  <a href="#verhuur" onclick="closeMobileNav()">Verhuur</a>
+  <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a href="#contact" class="btn btn-primary" style="text-align:center;justify-content:center;" onclick="closeMobileNav()">Offerte aanvragen</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-mesh"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="tag">Rijkevorsel & Omgeving</div>
+    <h1>Uw badkamer.<br><span>Onze zorg.</span><br>Zonder stress.</h1>
+    <p>Van renovatie tot verwarming en ventilatie – wij regelen alles. Eén vast team, van A tot Z. Geen gedoe, gewoon resultaat.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">
+        <span>✦</span> Offerte aanvragen
+      </a>
+      <a href="tel:0486857705" class="btn btn-outline">
+        <span>📞</span> 0486 85 77 05
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Jaar Ervaring</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">300<span>+</span></div>
+        <div class="stat-label">Projecten Voltooid</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Totaaloplevering</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span>★</span>5.0</div>
+        <div class="stat-label">Klantbeoordeling</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- OVER ONS -->
+<section id="over">
+  <div class="section-inner">
+    <div class="over-grid">
+      <div class="over-text fade-up">
+        <div class="tag">Over Deconinck</div>
+        <h2>Vakmanschap met <span class="green-text">persoonlijke aanpak</span></h2>
+        <p style="margin:20px 0 28px;">Deconinck BV is een technisch sterk renovatiebedrijf dat totaalprojecten uitvoert. U hoeft zich nergens zorgen over te maken – ons vast team staat van het begin tot het einde voor u klaar.</p>
+        <p style="margin-bottom:32px;">Of het nu gaat over een volledige badkamerrenovatie, een nieuwe CV-installatie of een noodinterventie: u heeft altijd één aanspreekpunt, één team, één factuur.</p>
+        <a href="#contact" class="btn btn-primary">Start uw project</a>
+      </div>
+
+      <div class="over-visual fade-up">
+        <div class="over-visual-box">
+          <span class="over-icon-big">🏗️</span>
+          <div class="over-feature">
+            <div class="over-feature-icon">🔑</div>
+            <div>
+              <h4>Totaaloplevering</h4>
+              <p>Van ontwerp tot eindresultaat – wij regelen alles voor u.</p>
+            </div>
+          </div>
+          <div class="over-feature">
+            <div class="over-feature-icon">👥</div>
+            <div>
+              <h4>Vast team</h4>
+              <p>Altijd dezelfde vertrouwde vakmensen op uw werf.</p>
+            </div>
+          </div>
+          <div class="over-feature">
+            <div class="over-feature-icon">⚡</div>
+            <div>
+              <h4>Snelle respons</h4>
+              <p>Noodinterventies en herstellingen dag en nacht.</p>
+            </div>
+          </div>
+          <div class="over-feature">
+            <div class="over-feature-icon">📋</div>
+            <div>
+              <h4>Transparante offerte</h4>
+              <p>Geen verrassingen. Duidelijke prijs, duidelijke afspraken.</p>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge">
+          +300<small>projecten</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section id="diensten">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Wat wij doen</div>
+      <h2>Onze <span class="green-text">diensten</span></h2>
+      <p>Van renovatie tot installatie en noodinterventie. Wij zijn uw totaalleverancier voor sanitair, verwarming en ventilatie.</p>
+    </div>
+
+    <div class="diensten-grid">
+      <div class="dienst-card fade-up">
+        <div class="dienst-icon">🛁</div>
+        <h3>Badkamerrenovatie</h3>
+        <p>Volledige badkamerrenovatie op maat. Van sloop tot tegelvloer, van sanitair tot betegeling – wij doen het allemaal. Een nieuwe badkamer zonder stress.</p>
+        <a href="#contact" class="dienst-link">Offerte aanvragen →</a>
+      </div>
+
+      <div class="dienst-card fade-up">
+        <div class="dienst-icon">🚿</div>
+        <h3>Sanitair installatie</h3>
+        <p>Professionele plaatsing van alle sanitaire toestellen: lavabo, douche, bad, toilet, bidet en meer. Vakkundig en conform de normen.</p>
+        <a href="#contact" class="dienst-link">Offerte aanvragen →</a>
+      </div>
+
+      <div class="dienst-card fade-up">
+        <div class="dienst-icon">🔥</div>
+        <h3>Verwarming & CV</h3>
+        <p>Installatie en onderhoud van verwarmingsinstallaties, CV-ketels, vloerverwarming en warmtepompen. Energiezuinig en efficiënt.</p>
+        <a href="#contact" class="dienst-link">Offerte aanvragen →</a>
+      </div>
+
+      <div class="dienst-card fade-up">
+        <div class="dienst-icon">💨</div>
+        <h3>Ventilatie-oplossingen</h3>
+        <p>Mechanische ventilatie (WTW), badkamerventilatie en volledig ventilatiesystemen. Gezond binnenklimaat, lage energiekosten.</p>
+        <a href="#contact" class="dienst-link">Offerte aanvragen →</a>
+      </div>
+
+      <div class="dienst-card fade-up">
+        <div class="dienst-icon">🚨</div>
+        <h3>Noodinterventies</h3>
+        <p>Lekkage, breuk, defect – wij reageren snel en effectief. Spoedherstellingen voor sanitair en verwarmingssystemen.</p>
+        <a href="tel:0486857705" class="dienst-link">Bel direct →</a>
+      </div>
+
+      <div class="dienst-card fade-up" style="background:linear-gradient(135deg,var(--dark2),var(--dark3));border-color:var(--border2);">
+        <div class="dienst-icon" style="background:var(--green);border-color:var(--green);">📦</div>
+        <h3>Verhuur bouwmateriaal</h3>
+        <p>Tijdelijke verhuur van bouwdrogers, verwarming en ventilatoren voor particulieren en aannemers. Eerlijke dagprijzen.</p>
+        <a href="#verhuur" class="dienst-link">Bekijk aanbod →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERHUUR -->
+<section id="verhuur">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Verhuur bouwmateriaal</div>
+      <h2>Technisch <span class="green-text">materiaal</span> te huur</h2>
+      <p>Professioneel bouwmateriaal huren voor uw renovatie- of droogproject. Levering mogelijk, eerlijke dagprijzen.</p>
+    </div>
+
+    <div class="verhuur-grid">
+
+      <!-- Bouwdroger -->
+      <div class="verhuur-card fade-up">
+        <div class="verhuur-card-top">
+          <span class="verhuur-icon">💧</span>
+          <div class="verhuur-name">Bouwdroger DF 400</div>
+        </div>
+        <div class="verhuur-card-body">
+          <ul class="spec-list">
+            <li><span class="spec-key">Type</span><span class="spec-val">Condensatiedroger</span></li>
+            <li><span class="spec-key">Capaciteit</span><span class="spec-val green">400 m³</span></li>
+            <li><span class="spec-key">Toepassing</span><span class="spec-val">Droogleggen screed, bouwvocht</span></li>
+            <li><span class="spec-key">Vermogen</span><span class="spec-val">2 kW</span></li>
+            <li><span class="spec-key">Beschikbaarheid</span><span class="spec-val green">✓ Beschikbaar</span></li>
+          </ul>
+          <div class="verhuur-price">
+            <span class="price-amount">Op aanvraag</span>
+          </div>
+          <a href="#contact" class="btn btn-primary full-btn">Aanvragen</a>
+        </div>
+      </div>
+
+      <!-- Verwarming 2KW -->
+      <div class="verhuur-card fade-up">
+        <div class="verhuur-card-top">
+          <span class="verhuur-icon">🔆</span>
+          <div class="verhuur-name">Bouwverwarming 2 kW</div>
+        </div>
+        <div class="verhuur-card-body">
+          <ul class="spec-list">
+            <li><span class="spec-key">Type</span><span class="spec-val">Elektrische vloerverwarmer</span></li>
+            <li><span class="spec-key">Vermogen</span><span class="spec-val green">2.000 W</span></li>
+            <li><span class="spec-key">Bereik</span><span class="spec-val">Tot ±60 m²</span></li>
+            <li><span class="spec-key">Aanvoer</span><span class="spec-val">Standaard 230V</span></li>
+            <li><span class="spec-key">Beschikbaarheid</span><span class="spec-val green">✓ Beschikbaar</span></li>
+          </ul>
+          <div class="verhuur-price">
+            <span class="price-amount">Op aanvraag</span>
+          </div>
+          <a href="#contact" class="btn btn-primary full-btn">Aanvragen</a>
+        </div>
+      </div>
+
+      <!-- Bouwventilator -->
+      <div class="verhuur-card fade-up">
+        <div class="verhuur-card-top">
+          <span class="verhuur-icon">🌀</span>
+          <div class="verhuur-name">Bouwventilator 3 standen</div>
+        </div>
+        <div class="verhuur-card-body">
+          <ul class="spec-list">
+            <li><span class="spec-key">Standen</span><span class="spec-val green">3 snelheden</span></li>
+            <li><span class="spec-key">Luchtstroom</span><span class="spec-val">Hoog debiet</span></li>
+            <li><span class="spec-key">Toepassing</span><span class="spec-val">Droging, ventilatie, koeling</span></li>
+            <li><span class="spec-key">Geluid</span><span class="spec-val">Laag geluidsvolume</span></li>
+            <li><span class="spec-key">Beschikbaarheid</span><span class="spec-val green">✓ Beschikbaar</span></li>
+          </ul>
+          <div class="verhuur-price">
+            <span class="price-amount">Op aanvraag</span>
+          </div>
+          <a href="#contact" class="btn btn-primary full-btn">Aanvragen</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section id="werkwijze">
+  <div class="section-inner">
+    <div class="section-header fade-up" style="max-width:800px;">
+      <div class="tag">Hoe werkt het?</div>
+      <h2>Van aanvraag tot <span class="green-text">oplevering</span></h2>
+      <p>Ons eenvoudig 4-stappenproces garandeert een vlekkeloos verloop van uw project. Geen verrassingen, geen stress.</p>
+    </div>
+
+    <div class="steps-track fade-up">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <h3>Gratis consultatie</h3>
+        <p>Wij komen langs voor een vrijblijvend gesprek. Uw wensen en noden worden grondig besproken.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <h3>Offerte op maat</h3>
+        <p>U ontvangt een transparante offerte zonder verborgen kosten. Duidelijke prijs, duidelijke afspraken.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <h3>Uitvoering</h3>
+        <p>Ons vast team voert de werken professioneel en netjes uit. U wordt op de hoogte gehouden.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <h3>Oplevering</h3>
+        <p>Wij leveren op zoals beloofd – kwaliteitsvol, proper en zonder stress. 100% tevredenheidsgarantie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF / INSTAGRAM -->
+<section id="social">
+  <div class="section-inner">
+    <div class="social-layout">
+      <div class="social-text fade-up">
+        <div class="tag">Onze projecten</div>
+        <h2>Bekijk onze <span class="green-text">realisaties</span></h2>
+        <p style="margin:16px 0 24px;">Dagelijks delen we afgewerkte projecten, tips en renovatie-inspiratie op Instagram. Volg ons voor de laatste updates.</p>
+        <a href="https://www.instagram.com/johan_deconinck" target="_blank" class="social-handle">
+          <span class="insta-logo">📸</span>
+          <div>
+            <div class="social-handle-text">@johan_deconinck</div>
+            <div class="social-handle-sub">Volg ons op Instagram</div>
+          </div>
+        </a>
+      </div>
+      <div class="fade-up">
+        <div class="instagram-grid">
+          <a href="https://www.instagram.com/johan_deconinck" target="_blank" class="insta-placeholder">
+            <span class="insta-icon">🛁</span><span>Badkamer</span>
+          </a>
+          <a href="https://www.instagram.com/johan_deconinck" target="_blank" class="insta-placeholder">
+            <span class="insta-icon">🔥</span><span>Verwarming</span>
+          </a>
+          <a href="https://www.instagram.com/johan_deconinck" target="_blank" class="insta-placeholder">
+            <span class="insta-icon">🚿</span><span>Sanitair</span>
+          </a>
+          <a href="https://www.instagram.com/johan_deconinck" target="_blank" class="insta-placeholder">
+            <span class="insta-icon">💨</span><span>Ventilatie</span>
+          </a>
+          <a href="https://www.instagram.com/johan_deconinck" target="_blank" class="insta-placeholder">
+            <span class="insta-icon">🏗️</span><span>Renovatie</span>
+          </a>
+          <a href="https://www.instagram.com/johan_deconinck" target="_blank" class="insta-placeholder" style="background:var(--dark3);">
+            <span class="insta-icon" style="font-size:1.6rem;">📸</span>
+            <span style="font-size:.7rem;text-align:center;padding:0 10px;">Bekijk alle foto's</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Klantrecensies</div>
+      <h2>Wat klanten <span class="green-text">zeggen</span></h2>
+      <p>Tevreden klanten zijn onze beste reclame. Lees hier een greep uit de ervaringen van onze opdrachtgevers.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text">"Onze volledige badkamer werd prachtig gerenoveerd. Alles werd stipt op tijd uitgevoerd en de kwaliteit is uitstekend. Een echte aanrader voor iedereen die stress-vrij wil renoveren!"</p>
+        <div class="review-author">
+          <div class="review-avatar">LV</div>
+          <div>
+            <div class="review-name">Lieve V.</div>
+            <div class="review-location">Rijkevorsel</div>
+            <div class="review-source">★ Google Reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text">"Snelle interventie bij een lekkage, vriendelijk en professioneel team. Ze kwamen dezelfde dag nog langs en losten het probleem vakkundig op. Zeer tevreden!"</p>
+        <div class="review-author">
+          <div class="review-avatar">MK</div>
+          <div>
+            <div class="review-name">Marc K.</div>
+            <div class="review-location">Hoogstraten</div>
+            <div class="review-source">★ Google Reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text">"Nieuwe CV-installatie en vloerverwarming laten plaatsen. Perfecte samenwerking, nette werkers en een super eindresultaat. De offerte klopte exact met de factuur!"</p>
+        <div class="review-author">
+          <div class="review-avatar">SP</div>
+          <div>
+            <div class="review-name">Sofie P.</div>
+            <div class="review-location">Turnhout</div>
+            <div class="review-source">★ Google Reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text">"Bouwdroger gehuurd voor ons nieuwbouwproject. Uitstekende service, snel geleverd en correct geprijsd. Voor ons volgende project gaan we zeker opnieuw beroep doen op Deconinck."</p>
+        <div class="review-author">
+          <div class="review-avatar">BJ</div>
+          <div>
+            <div class="review-name">Bram J.</div>
+            <div class="review-location">Merksplas</div>
+            <div class="review-source">★ Google Reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="review-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="review-text">"Wij lieten onze volledige badkamer vernieuwen inclusief vloer, tegels en nieuwe sanitaire toestellen. Geweldig resultaat en altijd bereikbaar voor vragen tijdens de werken."</p>
+        <div class="review-author">
+          <div class="review-avatar">AD</div>
+          <div>
+            <div class="review-name">An D.</div>
+            <div class="review-location">Beerse</div>
+            <div class="review-source">★ Google Reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up" style="border-color:var(--border2);background:linear-gradient(135deg,var(--dark2),var(--dark3));">
+        <div style="text-align:center;padding:20px 0;">
+          <div style="font-size:3rem;margin-bottom:16px;">⭐</div>
+          <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;color:var(--green);">5.0</div>
+          <div style="font-size:.85rem;color:var(--muted);margin:8px 0 24px;">Gemiddelde beoordeling</div>
+          <a href="https://www.google.com/search?q=Deconinck+BV+Rijkevorsel" target="_blank" class="btn btn-outline" style="font-size:.82rem;padding:10px 20px;">Schrijf een review</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Klaar om te starten?</h2>
+  <p>Vraag vandaag nog een gratis en vrijblijvende offerte aan. Wij nemen contact op binnen 24 uur.</p>
+  <div class="cta-band-btns">
+    <a href="#contact" class="btn-dark">✦ Gratis offerte aanvragen</a>
+    <a href="tel:0486857705" class="btn-dark">📞 Bel ons nu</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Contact</div>
+      <h2>Neem <span class="green-text">contact</span> op</h2>
+      <p>Vul het formulier in of contacteer ons rechtstreeks. Wij reageren altijd snel en vriendelijk.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Adres</div>
+            <div class="contact-value">Kleine Markweg 18<br>2310 Rijkevorsel, België</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Telefoon</div>
+            <div class="contact-value"><a href="tel:0486857705">0486 85 77 05</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">E-mail</div>
+            <div class="contact-value"><a href="mailto:deconinckbv@icloud.com">deconinckbv@icloud.com</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Bereikbaarheid</div>
+            <div class="contact-value">Ma – Vr: 07:00 – 18:00<br><span style="font-size:.85rem;color:var(--green);">Nood? Altijd bereikbaar.</span></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+          <a href="tel:0486857705" class="btn btn-primary">📞 Bel nu</a>
+          <a href="https://wa.me/32486857705?text=Hallo%2C%20ik%20zou%20graag%20een%20vrijblijvende%20offerte%20ontvangen%20voor%20mijn%20badkamer%2Fverwarming%20project.%20Kan%20u%20mij%20helpen%3F" target="_blank" class="btn btn-outline">💬 WhatsApp</a>
+        </div>
+
+        <div class="map-container" style="margin-top:32px;">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2488.7!2d4.7707!3d51.3499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c6a5d5d5d5d5d5%3A0x0!2sKleine%20Markweg%2018%2C%202310%20Rijkevorsel!5e0!3m2!1snl!2sbe!4v1"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-overlay">
+            <strong>Deconinck BV</strong>
+            <span>Kleine Markweg 18, Rijkevorsel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form fade-up">
+        <h3>Offerte aanvragen</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Voornaam</label>
+            <input type="text" placeholder="Jan">
+          </div>
+          <div class="form-group">
+            <label>Naam</label>
+            <input type="text" placeholder="Janssen">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefoon</label>
+            <input type="tel" placeholder="0470 00 00 00">
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="jan@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Dienst</label>
+          <select>
+            <option value="">Kies een dienst</option>
+            <option>Badkamerrenovatie</option>
+            <option>Sanitair installatie</option>
+            <option>Verwarming & CV</option>
+            <option>Ventilatie</option>
+            <option>Noodinterventie</option>
+            <option>Verhuur bouwmateriaal</option>
+            <option>Andere</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Bericht</label>
+          <textarea rows="5" placeholder="Beschrijf uw project of stel uw vraag..."></textarea>
+        </div>
+        <button class="btn btn-primary full-btn" onclick="submitForm(this)" style="font-size:1rem;padding:16px;">
+          ✦ Verstuur aanvraag
+        </button>
+        <p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:14px;">Wij reageren binnen 24 uur. Geen spam, geen verplichtingen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="logo" style="font-size:1.6rem;">DECO<span>NINCK</span></a>
+      <p>Professionele badkamerrenovatie, sanitair, verwarming en ventilatie in Rijkevorsel en omgeving.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Diensten</h4>
+      <ul>
+        <li><a href="#diensten">Badkamerrenovatie</a></li>
+        <li><a href="#diensten">Sanitair</a></li>
+        <li><a href="#diensten">Verwarming & CV</a></li>
+        <li><a href="#diensten">Ventilatie</a></li>
+        <li><a href="#diensten">Noodinterventies</a></li>
+        <li><a href="#verhuur">Verhuur materiaal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:0486857705">0486 85 77 05</a></li>
+        <li><a href="mailto:deconinckbv@icloud.com">deconinckbv@icloud.com</a></li>
+        <li><a href="#">Kleine Markweg 18</a></li>
+        <li><a href="#">2310 Rijkevorsel</a></li>
+        <li><a href="https://www.instagram.com/johan_deconinck" target="_blank">@johan_deconinck</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Deconinck BV · Alle rechten voorbehouden</p>
+    <div class="footer-badge">
+      Gemaakt met <span>♥</span> voor kwaliteit
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a href="https://wa.me/32486857705?text=Hallo%2C%20ik%20zou%20graag%20een%20vrijblijvende%20offerte%20ontvangen%20voor%20mijn%20badkamer%2Fverwarming%20project.%20Kan%20u%20mij%20helpen%3F"
+   target="_blank" class="whatsapp-fab" title="WhatsApp Deconinck">
+  <svg viewBox="0 0 24 24" width="30" height="30" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Sticky header
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  function closeMobileNav() {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function submitForm(btn) {
+    const form = btn.closest('.contact-form');
+    const name = form.querySelector('input[placeholder="Jan"]').value;
+    const phone = form.querySelector('input[type="tel"]').value;
+    const service = form.querySelector('select').value;
+    const message = form.querySelector('textarea').value;
+
+    if (!name || !phone) {
+      btn.textContent = '⚠ Vul uw naam en telefoon in';
+      btn.style.background = '#e74c3c';
+      setTimeout(() => { btn.innerHTML = '✦ Verstuur aanvraag'; btn.style.background = ''; }, 2500);
+      return;
+    }
+
+    const wa = `https://wa.me/32486857705?text=${encodeURIComponent(`Hallo Deconinck,\n\nNaam: ${name}\nTelefoon: ${phone}\nDienst: ${service || 'Niet opgegeven'}\n\nBericht: ${message || 'Graag een vrijblijvende offerte.'}`)}`;
+    window.open(wa, '_blank');
+
+    btn.innerHTML = '✓ Aanvraag verstuurd!';
+    btn.style.background = 'var(--green2)';
+    setTimeout(() => { btn.innerHTML = '✦ Verstuur aanvraag'; btn.style.background = ''; }, 3000);
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
